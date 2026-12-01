@@ -232,7 +232,9 @@ public final class DirectAIClient: @unchecked Sendable {
             .trimmingCharacters(in: .whitespacesAndNewlines)
             .replacingOccurrences(of: "^models/", with: "", options: .regularExpression)
         let modelPath = cleanModel.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? cleanModel
-        guard var components = URLComponents(url: base.appendingPathComponent("v1beta/models/\(modelPath):streamGenerateContent"), resolvingAgainstBaseURL: false) else {
+        let baseString = base.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        let endpointString = "\(baseString)/v1beta/models/\(modelPath):streamGenerateContent"
+        guard var components = URLComponents(string: endpointString) else {
             throw APIError.invalidURL(config.baseURL)
         }
         components.queryItems = [
