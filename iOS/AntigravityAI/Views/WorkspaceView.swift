@@ -159,7 +159,7 @@ struct WorkspaceView: View {
     private var newProjectSheet: some View {
         NavigationStack {
             Form {
-                Section {
+                SwiftUI.Section {
                     TextField("Tên project (a-z, 0-9, - _)", text: $newProjectName)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
