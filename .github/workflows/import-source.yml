@@ -1,0 +1,50 @@
+name: Import source zip (one-time, iPhone friendly)
+
+# Optional bootstrap for people who only have an iPhone:
+# 1) Create an empty repository.
+# 2) Upload AntigravityAI-Source.zip to the repository root.
+# 3) Create this workflow from the GitHub web editor (or upload it).
+# 4) Actions -> Import source zip -> Run workflow.
+#
+# The job unpacks the zip, removes it and commits the source to the branch.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Unpack source zip
+        run: |
+          set -euo pipefail
+          ZIP="AntigravityAI-Source.zip"
+          if [ ! -f "$ZIP" ]; then
+            echo "::error::$ZIP not found at the repository root. Upload it first."
+            exit 1
+          fi
+          unzip -q -o "$ZIP" -d .
+          rm -f "$ZIP"
+          rm -rf __MACOSX
+          ls -la
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "dvamod2k15"
+          git config user.email "dvamod2k15@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to import."
+            exit 0
+          fi
+          git commit -m "chore: import Antigravity AI source"
+          git push

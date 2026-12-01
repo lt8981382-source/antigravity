@@ -1,0 +1,1156 @@
+{
+  "generatedAt": "2026-12-01T10:24:05.985Z",
+  "count": 111,
+  "groups": [
+    {
+      "group": "AI & Agent",
+      "commands": [
+        {
+          "name": "agent",
+          "group": "AI & Agent",
+          "description": "Tạo tác vụ cho AI Agent với vai trò chỉ định",
+          "usage": "/agent <goal>",
+          "capability": "provider",
+          "action": "agent.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "agents",
+          "group": "AI & Agent",
+          "description": "Xem danh sách agent và vai trò",
+          "usage": "/agents",
+          "capability": "core",
+          "action": "agent.roster",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "goal",
+          "group": "AI & Agent",
+          "description": "Đặt mục tiêu lớn và để Coordinator chia việc",
+          "usage": "/goal <objective>",
+          "capability": "provider",
+          "action": "agent.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "plan",
+          "group": "AI & Agent",
+          "description": "Lập kế hoạch nhiều bước, chưa thực thi",
+          "usage": "/plan <goal>",
+          "capability": "provider",
+          "action": "agent.plan",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "grill-me",
+          "group": "AI & Agent",
+          "description": "Phản biện gay gắt kế hoạch/đoạn code hiện tại",
+          "usage": "/grill-me <text>",
+          "capability": "provider",
+          "action": "chat.quick",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "boost",
+          "group": "AI & Agent",
+          "description": "Bật chế độ suy luận sâu cho các lần gọi sau",
+          "usage": "/boost [on|off]",
+          "capability": "core",
+          "action": "setting.boost",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "swarm",
+          "group": "AI & Agent",
+          "description": "Chia mục tiêu cho nhiều subagent song song",
+          "usage": "/swarm <goal>",
+          "capability": "provider",
+          "action": "agent.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "teamwork",
+          "group": "AI & Agent",
+          "description": "Điều phối nhiều agent theo vai trò",
+          "usage": "/teamwork <goal>",
+          "capability": "provider",
+          "action": "agent.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "ask",
+          "group": "AI & Agent",
+          "description": "Hỏi nhanh một câu, không tạo task",
+          "usage": "/ask <question>",
+          "capability": "provider",
+          "action": "chat.quick",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "think",
+          "group": "AI & Agent",
+          "description": "Yêu cầu suy luận từng bước",
+          "usage": "/think <question>",
+          "capability": "provider",
+          "action": "chat.quick",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "model",
+          "group": "AI & Agent",
+          "description": "Chọn model mặc định",
+          "usage": "/model <provider>/<model>",
+          "capability": "core",
+          "action": "setting.model",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "effort",
+          "group": "AI & Agent",
+          "description": "Đặt mức nỗ lực suy luận",
+          "usage": "/effort low|medium|high",
+          "capability": "core",
+          "action": "setting.effort",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "btw",
+          "group": "AI & Agent",
+          "description": "Ghi chú phụ ngoài luồng chính",
+          "usage": "/btw <note>",
+          "capability": "core",
+          "action": "chat.note",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "review",
+          "group": "AI & Agent",
+          "description": "Review code trong project",
+          "usage": "/review [path]",
+          "capability": "provider",
+          "action": "agent.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "fix",
+          "group": "AI & Agent",
+          "description": "Tìm và sửa lỗi trong project",
+          "usage": "/fix <description>",
+          "capability": "provider",
+          "action": "agent.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "debug",
+          "group": "AI & Agent",
+          "description": "Phân tích lỗi và đề xuất nguyên nhân",
+          "usage": "/debug <error>",
+          "capability": "provider",
+          "action": "agent.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "explain",
+          "group": "AI & Agent",
+          "description": "Giải thích code hoặc khái niệm",
+          "usage": "/explain <target>",
+          "capability": "provider",
+          "action": "chat.quick",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "refactor",
+          "group": "AI & Agent",
+          "description": "Tái cấu trúc code",
+          "usage": "/refactor <path>",
+          "capability": "provider",
+          "action": "agent.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "optimize",
+          "group": "AI & Agent",
+          "description": "Tối ưu hiệu năng",
+          "usage": "/optimize <path>",
+          "capability": "provider",
+          "action": "agent.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "test",
+          "group": "AI & Agent",
+          "description": "Sinh test cho code",
+          "usage": "/test <path>",
+          "capability": "provider",
+          "action": "agent.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "generate",
+          "group": "AI & Agent",
+          "description": "Sinh code mới từ mô tả",
+          "usage": "/generate <spec>",
+          "capability": "provider",
+          "action": "agent.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "document",
+          "group": "AI & Agent",
+          "description": "Viết tài liệu cho project",
+          "usage": "/document [path]",
+          "capability": "provider",
+          "action": "agent.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "continue",
+          "group": "AI & Agent",
+          "description": "Tiếp tục tác vụ agent đang dừng",
+          "usage": "/continue <task-id>",
+          "capability": "core",
+          "action": "agent.continue",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "cancel",
+          "group": "AI & Agent",
+          "description": "Huỷ tác vụ agent",
+          "usage": "/cancel [task-id] [all]",
+          "capability": "core",
+          "action": "agent.cancel",
+          "reason": null,
+          "shortcut": null
+        }
+      ]
+    },
+    {
+      "group": "Project & Workspace",
+      "commands": [
+        {
+          "name": "new",
+          "group": "Project & Workspace",
+          "description": "Tạo project mới",
+          "usage": "/new <name>",
+          "capability": "core",
+          "action": "project.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "new-project",
+          "group": "Project & Workspace",
+          "description": "Tạo project mới kèm template",
+          "usage": "/new-project <name> [template]",
+          "capability": "core",
+          "action": "project.create",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "open",
+          "group": "Project & Workspace",
+          "description": "Chọn project đang làm việc",
+          "usage": "/open <name|id>",
+          "capability": "core",
+          "action": "project.open",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "projects",
+          "group": "Project & Workspace",
+          "description": "Liệt kê project",
+          "usage": "/projects",
+          "capability": "core",
+          "action": "project.list",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "workspace",
+          "group": "Project & Workspace",
+          "description": "Thông tin workspace hiện tại",
+          "usage": "/workspace",
+          "capability": "core",
+          "action": "project.info",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "add-dir",
+          "group": "Project & Workspace",
+          "description": "Thêm thư mục ngoài workspace",
+          "usage": "/add-dir <path>",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Chỉ cho phép thư mục nằm trong workspace để tránh truy cập file hệ thống ngoài ý muốn.",
+          "shortcut": null
+        },
+        {
+          "name": "files",
+          "group": "Project & Workspace",
+          "description": "Liệt kê file trong project",
+          "usage": "/files [path]",
+          "capability": "project",
+          "action": "file.list",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "tree",
+          "group": "Project & Workspace",
+          "description": "Cây thư mục project",
+          "usage": "/tree [depth]",
+          "capability": "project",
+          "action": "file.tree",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "search",
+          "group": "Project & Workspace",
+          "description": "Tìm file theo tên",
+          "usage": "/search <query>",
+          "capability": "project",
+          "action": "file.search",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "codesearch",
+          "group": "Project & Workspace",
+          "description": "Tìm nội dung trong code",
+          "usage": "/codesearch <query>",
+          "capability": "project",
+          "action": "file.grep",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "rename",
+          "group": "Project & Workspace",
+          "description": "Đổi tên file/thư mục",
+          "usage": "/rename <from> <to>",
+          "capability": "project",
+          "action": "file.rename",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "move",
+          "group": "Project & Workspace",
+          "description": "Di chuyển file/thư mục",
+          "usage": "/move <from> <to>",
+          "capability": "project",
+          "action": "file.move",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "copy",
+          "group": "Project & Workspace",
+          "description": "Sao chép file/thư mục, hoặc copy tin nhắn trợ lý nếu bỏ trống tham số",
+          "usage": "/copy [from to]",
+          "capability": "core",
+          "action": "copy.dual",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "delete",
+          "group": "Project & Workspace",
+          "description": "Xoá file/thư mục (cần xác nhận)",
+          "usage": "/delete <path> --confirm",
+          "capability": "project",
+          "action": "file.delete",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "backup",
+          "group": "Project & Workspace",
+          "description": "Tạo bản backup ZIP cho project",
+          "usage": "/backup",
+          "capability": "project",
+          "action": "project.export",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "restore",
+          "group": "Project & Workspace",
+          "description": "Khôi phục project từ ZIP",
+          "usage": "/restore <artifact>",
+          "capability": "project",
+          "action": "project.import",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "export",
+          "group": "Project & Workspace",
+          "description": "Export project ra ZIP",
+          "usage": "/export",
+          "capability": "project",
+          "action": "project.export",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "import",
+          "group": "Project & Workspace",
+          "description": "Import project từ ZIP",
+          "usage": "/import",
+          "capability": "core",
+          "action": "project.import",
+          "reason": null,
+          "shortcut": null
+        }
+      ]
+    },
+    {
+      "group": "Development",
+      "commands": [
+        {
+          "name": "code",
+          "group": "Development",
+          "description": "Mở/đọc file",
+          "usage": "/code <path>",
+          "capability": "project",
+          "action": "file.read",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "build",
+          "group": "Development",
+          "description": "Build project (cần xác nhận)",
+          "usage": "/build --confirm",
+          "capability": "project",
+          "action": "terminal.build",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "run",
+          "group": "Development",
+          "description": "Chạy project (cần xác nhận)",
+          "usage": "/run --confirm",
+          "capability": "project",
+          "action": "terminal.run",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "terminal",
+          "group": "Development",
+          "description": "Chạy lệnh trong sandbox",
+          "usage": "/terminal <command>",
+          "capability": "project",
+          "action": "terminal.exec",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "console",
+          "group": "Development",
+          "description": "Xem lịch sử lệnh terminal",
+          "usage": "/console [n]",
+          "capability": "core",
+          "action": "terminal.history",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "preview",
+          "group": "Development",
+          "description": "Preview web server của project",
+          "usage": "/preview",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Backend chưa chạy reverse-proxy preview; sẽ bổ sung ở giai đoạn hạ tầng.",
+          "shortcut": null
+        },
+        {
+          "name": "browser",
+          "group": "Development",
+          "description": "Tải và đọc nội dung website công khai",
+          "usage": "/browser <url>",
+          "capability": "network",
+          "action": "browser.fetch",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "screenshot",
+          "group": "Development",
+          "description": "Chụp screenshot website",
+          "usage": "/screenshot <url>",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Cần headless Chromium (Playwright); chưa cài trong image backend để giữ nhẹ. Dùng /browser để đọc nội dung.",
+          "shortcut": null
+        },
+        {
+          "name": "logs",
+          "group": "Development",
+          "description": "Xem audit log gần đây",
+          "usage": "/logs [n]",
+          "capability": "core",
+          "action": "logs.recent",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "debugger",
+          "group": "Development",
+          "description": "Debugger tương tác",
+          "usage": "/debugger",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Chưa có DAP server; dùng /debug hoặc /terminal để chẩn đoán.",
+          "shortcut": null
+        },
+        {
+          "name": "dependencies",
+          "group": "Development",
+          "description": "Liệt kê dependency của project",
+          "usage": "/dependencies",
+          "capability": "project",
+          "action": "project.deps",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "packages",
+          "group": "Development",
+          "description": "Quản lý package",
+          "usage": "/packages",
+          "capability": "project",
+          "action": "project.deps",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "environment",
+          "group": "Development",
+          "description": "Thông tin môi trường backend",
+          "usage": "/environment",
+          "capability": "core",
+          "action": "env.info",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "compiler",
+          "group": "Development",
+          "description": "Chạy compiler detected (cần xác nhận)",
+          "usage": "/compiler --confirm",
+          "capability": "project",
+          "action": "terminal.build",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "linter",
+          "group": "Development",
+          "description": "Chạy linter detected (cần xác nhận)",
+          "usage": "/linter --confirm",
+          "capability": "project",
+          "action": "terminal.lint",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "formatter",
+          "group": "Development",
+          "description": "Chạy formatter detected (cần xác nhận)",
+          "usage": "/formatter --confirm",
+          "capability": "project",
+          "action": "terminal.format",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "coverage",
+          "group": "Development",
+          "description": "Chạy coverage (cần xác nhận)",
+          "usage": "/coverage --confirm",
+          "capability": "project",
+          "action": "terminal.test",
+          "reason": null,
+          "shortcut": null
+        }
+      ]
+    },
+    {
+      "group": "Git",
+      "commands": [
+        {
+          "name": "git",
+          "group": "Git",
+          "description": "Trạng thái git của project",
+          "usage": "/git",
+          "capability": "git",
+          "action": "git.status",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "branch",
+          "group": "Git",
+          "description": "Liệt kê/tạo chuyển branch",
+          "usage": "/branch [name]",
+          "capability": "git",
+          "action": "git.branch",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "commit",
+          "group": "Git",
+          "description": "Commit thay đổi",
+          "usage": "/commit <message>",
+          "capability": "git",
+          "action": "git.commit",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "push",
+          "group": "Git",
+          "description": "Push lên remote (cần xác nhận)",
+          "usage": "/push [remote] [branch]",
+          "capability": "git",
+          "action": "git.push",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "pull",
+          "group": "Git",
+          "description": "Pull từ remote",
+          "usage": "/pull [remote] [branch]",
+          "capability": "git",
+          "action": "git.pull",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "clone",
+          "group": "Git",
+          "description": "Clone repository vào project mới",
+          "usage": "/clone <url>",
+          "capability": "git",
+          "action": "git.clone",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "merge",
+          "group": "Git",
+          "description": "Merge branch",
+          "usage": "/merge <branch>",
+          "capability": "git",
+          "action": "git.merge",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "diff",
+          "group": "Git",
+          "description": "Xem diff",
+          "usage": "/diff [path]",
+          "capability": "git",
+          "action": "git.diff",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "stash",
+          "group": "Git",
+          "description": "Stash thay đổi",
+          "usage": "/stash [push|pop|list]",
+          "capability": "git",
+          "action": "git.stash",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "rollback",
+          "group": "Git",
+          "description": "Hoàn tác thay đổi về commit",
+          "usage": "/rollback <ref> --confirm",
+          "capability": "git",
+          "action": "git.rollback",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "history",
+          "group": "Git",
+          "description": "Lịch sử commit",
+          "usage": "/history [n]",
+          "capability": "git",
+          "action": "git.log",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "rebase",
+          "group": "Git",
+          "description": "Rebase branch (cần xác nhận)",
+          "usage": "/rebase <branch> --confirm",
+          "capability": "git",
+          "action": "git.rebase",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "resolve-conflicts",
+          "group": "Git",
+          "description": "Liệt kê file conflict",
+          "usage": "/resolve-conflicts",
+          "capability": "git",
+          "action": "git.conflicts",
+          "reason": null,
+          "shortcut": null
+        }
+      ]
+    },
+    {
+      "group": "Agent Tools",
+      "commands": [
+        {
+          "name": "mcp",
+          "group": "Agent Tools",
+          "description": "Quản lý MCP server",
+          "usage": "/mcp",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "MCP client chưa được bật trong backend MVP.",
+          "shortcut": null
+        },
+        {
+          "name": "plugin",
+          "group": "Agent Tools",
+          "description": "Quản lý plugin",
+          "usage": "/plugin",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Hệ plugin sandbox chưa triển khai.",
+          "shortcut": null
+        },
+        {
+          "name": "plugins",
+          "group": "Agent Tools",
+          "description": "Liệt kê plugin",
+          "usage": "/plugins",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Hệ plugin sandbox chưa triển khai.",
+          "shortcut": null
+        },
+        {
+          "name": "skills",
+          "group": "Agent Tools",
+          "description": "Xem skill/role có sẵn",
+          "usage": "/skills",
+          "capability": "core",
+          "action": "skills.list",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "hooks",
+          "group": "Agent Tools",
+          "description": "Quản lý hook",
+          "usage": "/hooks",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Hook runtime chưa triển khai.",
+          "shortcut": null
+        },
+        {
+          "name": "rules",
+          "group": "Agent Tools",
+          "description": "Xem working rules",
+          "usage": "/rules",
+          "capability": "core",
+          "action": "rules.list",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "permissions",
+          "group": "Agent Tools",
+          "description": "Xem ma trận quyền của command",
+          "usage": "/permissions",
+          "capability": "core",
+          "action": "permissions.list",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "artifact",
+          "group": "Agent Tools",
+          "description": "Xem artifact đã tạo",
+          "usage": "/artifact",
+          "capability": "core",
+          "action": "artifact.list",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "tasks",
+          "group": "Agent Tools",
+          "description": "Xem task agent",
+          "usage": "/tasks",
+          "capability": "core",
+          "action": "agent.tasks",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "schedule",
+          "group": "Agent Tools",
+          "description": "Lên lịch tác vụ",
+          "usage": "/schedule",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Scheduler chưa triển khai; cần worker bền vững (cron/queue).",
+          "shortcut": null
+        },
+        {
+          "name": "remote-control",
+          "group": "Agent Tools",
+          "description": "Điều khiển phiên từ xa",
+          "usage": "/remote-control",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Remote control cần kênh WebSocket + pairing; chưa triển khai.",
+          "shortcut": null
+        }
+      ]
+    },
+    {
+      "group": "AI Management",
+      "commands": [
+        {
+          "name": "providers",
+          "group": "AI Management",
+          "description": "Quản lý provider và kiểm tra kết nối",
+          "usage": "/providers [test <kind>]",
+          "capability": "core",
+          "action": "provider.list",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "models",
+          "group": "AI Management",
+          "description": "Liệt kê model của provider",
+          "usage": "/models [kind]",
+          "capability": "core",
+          "action": "provider.models",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "usage",
+          "group": "AI Management",
+          "description": "Thống kê token đã dùng",
+          "usage": "/usage [days]",
+          "capability": "core",
+          "action": "usage.summary",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "credits",
+          "group": "AI Management",
+          "description": "Số dư credit",
+          "usage": "/credits",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Không có API credit thống nhất giữa các provider; xem trang billing của từng provider.",
+          "shortcut": null
+        },
+        {
+          "name": "context",
+          "group": "AI Management",
+          "description": "Ước lượng context đang dùng",
+          "usage": "/context",
+          "capability": "core",
+          "action": "context.stats",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "token",
+          "group": "AI Management",
+          "description": "Đếm token ước lượng của text",
+          "usage": "/token <text>",
+          "capability": "core",
+          "action": "token.count",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "fallback",
+          "group": "AI Management",
+          "description": "Xem/đặt thứ tự fallback provider",
+          "usage": "/fallback [kind,...]",
+          "capability": "core",
+          "action": "fallback.getset",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "offline",
+          "group": "AI Management",
+          "description": "Bật/tắt chế độ offline",
+          "usage": "/offline [on|off]",
+          "capability": "core",
+          "action": "setting.offline",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "settings",
+          "group": "AI Management",
+          "description": "Xem/cập nhật settings",
+          "usage": "/settings [key] [value]",
+          "capability": "core",
+          "action": "setting.all",
+          "reason": null,
+          "shortcut": null
+        }
+      ]
+    },
+    {
+      "group": "Deployment",
+      "commands": [
+        {
+          "name": "deploy",
+          "group": "Deployment",
+          "description": "Deploy project",
+          "usage": "/deploy",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Chưa có target deploy/cloud account; cần cấu hình hạ tầng cụ thể.",
+          "shortcut": null
+        },
+        {
+          "name": "export-ipa",
+          "group": "Deployment",
+          "description": "Hướng dẫn build IPA qua GitHub Actions",
+          "usage": "/export-ipa",
+          "capability": "core",
+          "action": "ipa.instructions",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "export-zip",
+          "group": "Deployment",
+          "description": "Export source/project ZIP",
+          "usage": "/export-zip",
+          "capability": "project",
+          "action": "project.export",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "release",
+          "group": "Deployment",
+          "description": "Tạo release",
+          "usage": "/release",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Release cần GitHub token + quyền repo; chưa cấu hình.",
+          "shortcut": null
+        },
+        {
+          "name": "version",
+          "group": "Deployment",
+          "description": "Phiên bản app/backend",
+          "usage": "/version",
+          "capability": "core",
+          "action": "version.info",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "changelog",
+          "group": "Deployment",
+          "description": "Xem CHANGELOG",
+          "usage": "/changelog",
+          "capability": "core",
+          "action": "changelog.show",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "ci",
+          "group": "Deployment",
+          "description": "Hướng dẫn CI",
+          "usage": "/ci",
+          "capability": "core",
+          "action": "ci.instructions",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "cd",
+          "group": "Deployment",
+          "description": "Hướng dẫn CD",
+          "usage": "/cd",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "CD cần target hạ tầng và secrets; chưa cấu hình.",
+          "shortcut": null
+        },
+        {
+          "name": "build-status",
+          "group": "Deployment",
+          "description": "Trạng thái build CI",
+          "usage": "/build-status",
+          "capability": "unsupported",
+          "action": "unsupported",
+          "reason": "Cần GitHub token (GH_TOKEN) và repo để đọc Actions API.",
+          "shortcut": null
+        }
+      ]
+    },
+    {
+      "group": "Session",
+      "commands": [
+        {
+          "name": "resume",
+          "group": "Session",
+          "description": "Tiếp tục task/phiên gần nhất",
+          "usage": "/resume [task-id]",
+          "capability": "core",
+          "action": "session.resume",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "rewind",
+          "group": "Session",
+          "description": "Bỏ tin nhắn cuối",
+          "usage": "/rewind",
+          "capability": "core",
+          "action": "chat.rewind",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "fork",
+          "group": "Session",
+          "description": "Tạo nhánh hội thoại mới",
+          "usage": "/fork",
+          "capability": "core",
+          "action": "chat.fork",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "rename-session",
+          "group": "Session",
+          "description": "Đổi tên phiên",
+          "usage": "/rename-session <name>",
+          "capability": "core",
+          "action": "chat.rename",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "clear",
+          "group": "Session",
+          "description": "Xoá lịch sử chat của project",
+          "usage": "/clear --confirm",
+          "capability": "core",
+          "action": "chat.clear",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "title",
+          "group": "Session",
+          "description": "Đặt tiêu đề hội thoại",
+          "usage": "/title <text>",
+          "capability": "core",
+          "action": "chat.title",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "feedback",
+          "group": "Session",
+          "description": "Gửi feedback",
+          "usage": "/feedback <text>",
+          "capability": "core",
+          "action": "feedback.save",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "help",
+          "group": "Session",
+          "description": "Trợ giúp",
+          "usage": "/help [command]",
+          "capability": "core",
+          "action": "help.show",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "antigravity-guide",
+          "group": "Session",
+          "description": "Hướng dẫn sử dụng",
+          "usage": "/antigravity-guide",
+          "capability": "core",
+          "action": "guide.show",
+          "reason": null,
+          "shortcut": null
+        },
+        {
+          "name": "exit",
+          "group": "Session",
+          "description": "Đóng phiên (client-side)",
+          "usage": "/exit",
+          "capability": "core",
+          "action": "client.exit",
+          "reason": null,
+          "shortcut": null
+        }
+      ]
+    }
+  ]
+}

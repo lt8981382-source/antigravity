@@ -1,0 +1,56 @@
+name: Backend · Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "Backend/**"
+      - ".github/workflows/backend.yml"
+  pull_request:
+    paths:
+      - "Backend/**"
+      - ".github/workflows/backend.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: node:test on Node 24
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Show versions
+        run: |
+          node --version
+          npm --version
+      - name: Run tests
+        run: node --test test/*.test.ts
+      - name: Smoke test boot (health + register)
+        run: |
+          set -euo pipefail
+          export DATA_DIR="$RUNNER_TEMP/antigravity-data"
+          node src/server.ts > server.log 2>&1 &
+          PID=$!
+          trap 'kill $PID 2>/dev/null || true' EXIT
+          PORT_LINE=""
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8787/api/health > health.json 2>/dev/null; then break; fi
+            sleep 1
+          done
+          cat health.json
+          grep -q '"status":"ok"' health.json
+          curl -fsS -X POST http://127.0.0.1:8787/api/auth/register \
+            -H 'Content-Type: application/json' \
+            -d '{"email":"ci@example.com","password":"ci-password-123"}' > register.json
+          grep -q '"token"' register.json
+          kill $PID
+          wait $PID 2>/dev/null || true
