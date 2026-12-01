@@ -5,7 +5,7 @@ import Foundation
 /// A lossless-enough JSON value used where the backend returns free-form data
 /// (command results, agent events, settings). Keeps the client honest: nothing
 /// is silently dropped when a payload does not match a typed model.
-public enum JSONValue: Codable, Equatable, Sendable {
+public enum JSONValue: Codable, Equatable, Hashable, Sendable {
     case null
     case bool(Bool)
     case number(Double)
