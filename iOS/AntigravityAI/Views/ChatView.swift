@@ -15,6 +15,7 @@ struct ChatView: View {
     @State private var showHistory = false
     @State private var history: [ChatMessageRecord] = []
     @State private var shareText: String?
+    @State private var thoughtMode: PrismThoughtMode = .balanced
     @FocusState private var inputFocused: Bool
 
     private var activeProvider: String? {
@@ -37,9 +38,19 @@ struct ChatView: View {
         return app.hasProvider && app.api.token != nil
     }
 
+    private var estimatedContextTokens: Int {
+        turns.reduce(0) { $0 + DirectAI.estimateTokens($1.text) } + DirectAI.estimateTokens(input)
+    }
+
+    private var hasLastError: Bool {
+        if case .failed = turns.last?.state { return true }
+        return false
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             statusBar
+            prismHUD
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 14) {
@@ -682,4 +693,19 @@ struct ShareSheet: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+private extension ChatView {
+    var prismHUD: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                PrismMascotView(isStreaming: isStreaming, hasError: hasLastError)
+                PrismContextVial(usedTokens: estimatedContextTokens, maxTokens: 128_000)
+                PrismThoughtBar(mode: $thoughtMode)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+        }
+        .background(Theme.backgroundDeep.opacity(0.6))
+    }
 }

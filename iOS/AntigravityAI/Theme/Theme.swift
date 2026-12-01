@@ -37,6 +37,15 @@ enum Theme {
         endRadius: 160
     )
 
+    static let prismGradient = LinearGradient(
+        colors: [Color(hex: 0x38BDF8), Color(hex: 0x8B5CF6), Color(hex: 0xF472B6)],
+        startPoint: .leading,
+        endPoint: .trailing
+    )
+
+    static let prismGlass = Color(hex: 0x120D1E).opacity(0.78)
+    static let prismSpring = Animation.spring(response: 0.42, dampingFraction: 0.78)
+
     static let cornerRadius: CGFloat = 18
 
     static func capabilityColor(_ capability: String) -> Color {
