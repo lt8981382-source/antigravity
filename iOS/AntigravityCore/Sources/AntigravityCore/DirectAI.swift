@@ -186,7 +186,7 @@ public final class DirectAIClient: @unchecked Sendable {
         ])
 
         let (bytes, response) = try await session.bytes(for: request)
-        try Self.validate(response, bytes: bytes)
+        try await Self.validate(response, bytes: bytes)
         var parser = SSEParser()
         var chars = 0
         var tokensIn = 0
@@ -232,14 +232,20 @@ public final class DirectAIClient: @unchecked Sendable {
             .trimmingCharacters(in: .whitespacesAndNewlines)
             .replacingOccurrences(of: "^models/", with: "", options: .regularExpression)
         let modelPath = cleanModel.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? cleanModel
-        let baseString = base.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        var baseString = base.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        if let host = base.host?.lowercased(), host.contains("aistudio.google.com") || host.contains("makersuite.google.com") {
+            baseString = "https://generativelanguage.googleapis.com"
+        }
+        baseString = baseString.replacingOccurrences(of: "/v1beta$", with: "", options: .regularExpression)
+        baseString = baseString.replacingOccurrences(of: "/v1$", with: "", options: .regularExpression)
         let endpointString = "\(baseString)/v1beta/models/\(modelPath):streamGenerateContent"
         guard var components = URLComponents(string: endpointString) else {
             throw APIError.invalidURL(config.baseURL)
         }
+        let cleanKey = config.apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
         components.queryItems = [
             URLQueryItem(name: "alt", value: "sse"),
-            URLQueryItem(name: "key", value: config.apiKey.trimmingCharacters(in: .whitespacesAndNewlines)),
+            URLQueryItem(name: "key", value: cleanKey),
         ]
         guard let url = components.url else { throw APIError.invalidURL(config.baseURL) }
 
@@ -263,10 +269,11 @@ public final class DirectAIClient: @unchecked Sendable {
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+        request.setValue(cleanKey, forHTTPHeaderField: "x-goog-api-key")
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 
         let (bytes, response) = try await session.bytes(for: request)
-        try Self.validate(response, bytes: bytes)
+        try await Self.validate(response, bytes: bytes)
         var parser = SSEParser()
         var chars = 0
         var tokensIn = 0
@@ -328,7 +335,7 @@ public final class DirectAIClient: @unchecked Sendable {
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 
         let (bytes, response) = try await session.bytes(for: request)
-        try Self.validate(response, bytes: bytes)
+        try await Self.validate(response, bytes: bytes)
         var parser = SSEParser()
         var chars = 0
         var tokensIn = 0
@@ -365,12 +372,31 @@ public final class DirectAIClient: @unchecked Sendable {
 
     // MARK: - Shared
 
-    private static func validate(_ response: URLResponse, bytes: URLSession.AsyncBytes) throws {
+    private static func validate(_ response: URLResponse, bytes: URLSession.AsyncBytes) async throws {
         guard let http = response as? HTTPURLResponse else {
             throw APIError.network("Không nhận được phản hồi HTTP từ provider.")
         }
         guard (200..<300).contains(http.statusCode) else {
-            let message = "Provider trả về HTTP \(http.statusCode)."
+            var data = Data()
+            do {
+                for try await byte in bytes {
+                    data.append(byte)
+                    if data.count >= 1024 { break }
+                }
+            } catch {
+                // Ignore read errors while gathering diagnostics.
+            }
+            var detail = ""
+            if let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let err = obj["error"] as? [String: Any],
+               let msg = err["message"] as? String {
+                detail = msg
+            } else if let text = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
+                detail = String(text.prefix(240))
+            }
+            let message = detail.isEmpty
+                ? "Provider trả về HTTP \(http.statusCode)."
+                : "HTTP \(http.statusCode): \(detail)"
             throw APIError(status: http.statusCode, code: "provider_http", message: message)
         }
     }
