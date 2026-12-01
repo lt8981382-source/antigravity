@@ -79,7 +79,15 @@ public enum DirectAI {
 
     public static func suggestedModels(kind: String) -> [String] {
         switch kind {
-        case "gemini": return ["gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-pro"]
+        case "gemini": return [
+            "gemini-2.5-pro",
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite",
+            "gemini-2.0-flash",
+            "gemini-2.0-flash-lite",
+            "gemini-1.5-pro",
+            "gemini-1.5-flash",
+        ]
         case "openai": return ["gpt-4o-mini", "gpt-4o", "o4-mini"]
         case "anthropic": return ["claude-3-5-haiku-latest", "claude-3-5-sonnet-latest", "claude-3-7-sonnet-latest"]
         case "groq": return ["llama-3.1-8b-instant", "llama-3.3-70b-versatile", "mixtral-8x7b-32768"]
@@ -213,13 +221,16 @@ public final class DirectAIClient: @unchecked Sendable {
         guard let base = APIClient.normalizeBaseURL(config.baseURL) else {
             throw APIError.invalidURL(config.baseURL)
         }
-        let modelPath = config.model.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? config.model
+        let cleanModel = config.model
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: "^models/", with: "", options: .regularExpression)
+        let modelPath = cleanModel.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? cleanModel
         guard var components = URLComponents(url: base.appendingPathComponent("v1beta/models/\(modelPath):streamGenerateContent"), resolvingAgainstBaseURL: false) else {
             throw APIError.invalidURL(config.baseURL)
         }
         components.queryItems = [
             URLQueryItem(name: "alt", value: "sse"),
-            URLQueryItem(name: "key", value: config.apiKey),
+            URLQueryItem(name: "key", value: config.apiKey.trimmingCharacters(in: .whitespacesAndNewlines)),
         ]
         guard let url = components.url else { throw APIError.invalidURL(config.baseURL) }
 

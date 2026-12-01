@@ -110,7 +110,15 @@ export const PROVIDERS: ProviderInfo[] = [
 ];
 
 export const MODELS: Record<ProviderKind, string[]> = {
-  gemini: ["gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-flash", "gemini-1.5-pro"],
+  gemini: [
+    "gemini-2.5-pro",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash",
+    "gemini-2.0-flash-lite",
+    "gemini-1.5-flash",
+    "gemini-1.5-pro",
+  ],
   openai: ["gpt-4o-mini", "gpt-4o", "o4-mini"],
   anthropic: ["claude-3-5-haiku-latest", "claude-3-5-sonnet-latest"],
   deepseek: ["deepseek-chat", "deepseek-reasoner"],
