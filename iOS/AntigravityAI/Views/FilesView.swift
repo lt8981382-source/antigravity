@@ -14,6 +14,7 @@ struct FilesView: View {
     @State private var searching = false
     @State private var searchContent = false
     @State private var editing: FileEntry?
+    @State private var openTabs: [FileEntry] = []
     @State private var renaming: FileEntry?
     @State private var renameText = ""
     @State private var showNewFile = false
@@ -66,8 +67,21 @@ struct FilesView: View {
         .task(id: app.activeProjectId) { await load() }
         .refreshable { await load() }
         .sheet(item: $editing) { entry in
-            FileEditorView(projectId: app.activeProjectId ?? "", path: entry.path) {
-                Task { await load(silent: true) }
+            FileEditorView(
+                projectId: app.activeProjectId ?? "",
+                path: entry.path,
+                openTabs: $openTabs,
+                onSelectTab: { tab in
+                    editing = tab
+                },
+                onSaved: {
+                    Task { await load(silent: true) }
+                }
+            )
+        }
+        .onChange(of: editing) { newEntry in
+            if let newEntry, !openTabs.contains(where: { $0.path == newEntry.path }) {
+                openTabs.append(newEntry)
             }
         }
         .sheet(item: $renaming) { entry in
@@ -574,6 +588,8 @@ struct FileEditorView: View {
 
     let projectId: String
     let path: String
+    @Binding var openTabs: [FileEntry]
+    let onSelectTab: (FileEntry) -> Void
     let onSaved: () -> Void
 
     @State private var content = ""
@@ -583,6 +599,7 @@ struct FileEditorView: View {
     @State private var saving = false
     @State private var errorText: String?
     @State private var showDiscard = false
+    @State private var showHighlighted = false
     @FocusState private var editorFocused: Bool
 
     private var dirty: Bool { content != original }
@@ -590,6 +607,47 @@ struct FileEditorView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
+                if !openTabs.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            ForEach(openTabs) { tab in
+                                HStack(spacing: 6) {
+                                    Button {
+                                        onSelectTab(tab)
+                                    } label: {
+                                        Text(tab.name)
+                                            .font(.system(size: 11, weight: tab.path == path ? .bold : .medium, design: .monospaced))
+                                            .foregroundStyle(tab.path == path ? Theme.text : Theme.textSecondary)
+                                    }
+                                    .buttonStyle(.plain)
+
+                                    Button {
+                                        openTabs.removeAll { $0.path == tab.path }
+                                    } label: {
+                                        Image(systemName: "xmark")
+                                            .font(.system(size: 9, weight: .bold))
+                                            .foregroundStyle(Theme.textTertiary)
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .fill(tab.path == path ? Theme.surfaceHigh : Theme.surface)
+                                )
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .stroke(tab.path == path ? Theme.purpleBright.opacity(0.6) : Theme.border, lineWidth: 1)
+                                )
+                            }
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                    }
+                    .background(Theme.backgroundDeep)
+                }
+
                 HStack(spacing: 6) {
                     Image(systemName: "doc.text")
                         .font(.caption2)
@@ -599,6 +657,14 @@ struct FileEditorView: View {
                         .foregroundStyle(Theme.textSecondary)
                         .lineLimit(1)
                     Spacer()
+                    Button {
+                        showHighlighted.toggle()
+                    } label: {
+                        Label(showHighlighted ? "Sửa" : "Màu code", systemImage: showHighlighted ? "pencil" : "paintbrush.fill")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(Theme.teal)
+                    }
+                    .buttonStyle(.plain)
                     Text("\(content.count) ký tự")
                         .font(.caption2)
                         .foregroundStyle(Theme.textTertiary)
@@ -621,6 +687,15 @@ struct FileEditorView: View {
                 if loading {
                     LoadingRow(label: "Đang mở file…")
                     Spacer()
+                } else if showHighlighted {
+                    ScrollView {
+                        Text(CodeHighlighter.highlight(content, filename: path))
+                            .font(.system(size: 13, design: .monospaced))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(12)
+                            .textSelection(.enabled)
+                    }
+                    .background(Theme.backgroundDeep.opacity(0.85))
                 } else {
                     TextEditor(text: $content)
                         .font(.system(size: 13, design: .monospaced))

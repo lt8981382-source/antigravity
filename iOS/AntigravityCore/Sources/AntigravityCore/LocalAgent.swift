@@ -15,6 +15,21 @@ public struct LocalAgentStep: Identifiable, Equatable, Sendable {
     }
 }
 
+/// Pending file write proposed by `LocalCodingAgent` for user diff review.
+public struct PendingFileEdit: Identifiable, Equatable, Sendable {
+    public let id: UUID
+    public let path: String
+    public let oldContent: String
+    public let newContent: String
+
+    public init(id: UUID = UUID(), path: String, oldContent: String, newContent: String) {
+        self.id = id
+        self.path = path
+        self.oldContent = oldContent
+        self.newContent = newContent
+    }
+}
+
 /// On-device coding agent that uses `DirectAIClient`, `LocalWorkspace`, and
 /// `LocalTerminal` to read/write files and run local JS/file commands right on iPhone.
 public final class LocalCodingAgent: @unchecked Sendable {
@@ -33,6 +48,7 @@ public final class LocalCodingAgent: @unchecked Sendable {
         projectId: String,
         config: DirectAIConfig,
         maxTurns: Int = 6,
+        onApproveWrite: (@Sendable (PendingFileEdit) async -> Bool)? = nil,
         onStep: @Sendable (LocalAgentStep) -> Void
     ) async throws -> String {
         let files = (try? workspace.listFiles(projectId: projectId)) ?? []
@@ -102,6 +118,15 @@ public final class LocalCodingAgent: @unchecked Sendable {
 
                 case .writeFile(let path, let content):
                     do {
+                        if let onApproveWrite {
+                            let existing = (try? workspace.readFile(projectId: projectId, path: path).content) ?? ""
+                            let approved = await onApproveWrite(PendingFileEdit(path: path, oldContent: existing, newContent: content))
+                            if !approved {
+                                onStep(LocalAgentStep(title: "Đã từ chối sửa: \(path)", detail: "Người dùng không duyệt thay đổi", isError: true))
+                                toolOutputs.append("[write_file \(path) REJECTED] Người dùng từ chối ghi file.")
+                                continue
+                            }
+                        }
                         try workspace.writeFile(projectId: projectId, path: path, content: content)
                         onStep(LocalAgentStep(title: "Đã ghi file: \(path)", detail: "\(content.utf8.count) bytes"))
                         toolOutputs.append("[write_file \(path)] OK (\(content.utf8.count) bytes)")

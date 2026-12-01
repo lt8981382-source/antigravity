@@ -522,6 +522,8 @@ private struct LocalAgentsView: View {
     @State private var steps: [LocalAgentStep] = []
     @State private var finalReply = ""
     @State private var errorText: String?
+    @State private var pendingEdit: PendingFileEdit?
+    @State private var editContinuation: CheckedContinuation<Bool, Never>?
 
     var body: some View {
         ScrollView {
@@ -619,6 +621,13 @@ private struct LocalAgentsView: View {
         }
         .background(Theme.background)
         .task { await app.refreshProjects(silent: true) }
+        .sheet(item: $pendingEdit) { edit in
+            DiffApprovalSheet(edit: edit) { approved in
+                pendingEdit = nil
+                editContinuation?.resume(returning: approved)
+                editContinuation = nil
+            }
+        }
     }
 
     private func runAgent() async {
@@ -646,7 +655,15 @@ private struct LocalAgentsView: View {
             let reply = try await app.localAgent.run(
                 goal: trimmed,
                 projectId: projectId,
-                config: app.directConfig
+                config: app.directConfig,
+                onApproveWrite: { edit in
+                    await withCheckedContinuation { continuation in
+                        Task { @MainActor in
+                            pendingEdit = edit
+                            editContinuation = continuation
+                        }
+                    }
+                }
             ) { step in
                 Task { @MainActor in
                     steps.append(step)
@@ -655,6 +672,62 @@ private struct LocalAgentsView: View {
             finalReply = reply
         } catch {
             errorText = AppState.message(for: error)
+        }
+    }
+}
+
+private struct DiffApprovalSheet: View {
+    let edit: PendingFileEdit
+    let onDecision: (Bool) -> Void
+
+    private var diffLines: [(prefix: String, text: String, color: Color)] {
+        let oldLines = edit.oldContent.isEmpty ? [] : edit.oldContent.components(separatedBy: .newlines)
+        let newLines = edit.newContent.components(separatedBy: .newlines)
+        var result: [(String, String, Color)] = []
+        for line in oldLines {
+            if !newLines.contains(line) {
+                result.append(("- ", line, Theme.danger))
+            }
+        }
+        for line in newLines {
+            if !oldLines.contains(line) {
+                result.append(("+ ", line, Theme.success))
+            } else {
+                result.append(("  ", line, Theme.textSecondary))
+            }
+        }
+        return result
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 2) {
+                    ForEach(Array(diffLines.enumerated()), id: \.offset) { _, item in
+                        Text("\(item.prefix)\(item.text)")
+                            .font(.system(size: 12, design: .monospaced))
+                            .foregroundStyle(item.color)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 2)
+                            .background(item.prefix == "+ " ? Theme.success.opacity(0.1) : (item.prefix == "- " ? Theme.danger.opacity(0.1) : Color.clear))
+                    }
+                }
+                .padding(.vertical, 10)
+            }
+            .background(Theme.backgroundDeep)
+            .navigationTitle("Diff: \((edit.path as NSString).lastPathComponent)")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Từ chối") { onDecision(false) }
+                        .foregroundStyle(Theme.danger)
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Áp dụng") { onDecision(true) }
+                        .foregroundStyle(Theme.success)
+                }
+            }
         }
     }
 }
