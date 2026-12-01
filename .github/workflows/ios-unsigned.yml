@@ -23,7 +23,7 @@ concurrency:
 jobs:
   core-tests:
     name: Swift Package tests
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
 
   build-ipa:
     name: Build unsigned IPA
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 45
     needs: core-tests
     steps:
