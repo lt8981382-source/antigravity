@@ -83,18 +83,21 @@ public enum DirectAI {
             "gemini-2.5-pro",
             "gemini-2.5-flash",
             "gemini-2.5-flash-lite",
+            "gemini-2.5-pro-preview-05-06",
+            "gemini-2.5-flash-preview-04-17",
+            "gemini-2.0-flash-thinking-exp",
             "gemini-2.0-flash",
             "gemini-2.0-flash-lite",
             "gemini-1.5-pro",
             "gemini-1.5-flash",
         ]
-        case "openai": return ["gpt-4o-mini", "gpt-4o", "o4-mini"]
-        case "anthropic": return ["claude-3-5-haiku-latest", "claude-3-5-sonnet-latest", "claude-3-7-sonnet-latest"]
-        case "groq": return ["llama-3.1-8b-instant", "llama-3.3-70b-versatile", "mixtral-8x7b-32768"]
-        case "deepseek": return ["deepseek-chat", "deepseek-reasoner"]
-        case "openrouter": return ["openai/gpt-4o-mini", "anthropic/claude-3.5-haiku", "google/gemini-2.0-flash-001"]
-        case "mistral": return ["mistral-small-latest", "mistral-large-latest"]
-        case "qwen": return ["qwen-plus", "qwen-turbo", "qwen-max"]
+        case "openai": return ["gpt-4.1", "gpt-4.1-mini", "gpt-4o", "gpt-4o-mini", "o3", "o3-mini", "o4-mini", "o1"]
+        case "anthropic": return ["claude-opus-4-20250514", "claude-sonnet-4-20250514", "claude-3-7-sonnet-latest", "claude-3-5-sonnet-latest", "claude-3-5-haiku-latest"]
+        case "groq": return ["llama-3.3-70b-versatile", "deepseek-r1-distill-llama-70b", "llama-3.1-8b-instant", "mixtral-8x7b-32768"]
+        case "deepseek": return ["deepseek-reasoner", "deepseek-chat"]
+        case "openrouter": return ["google/gemini-2.5-pro", "anthropic/claude-sonnet-4", "openai/gpt-4.1", "deepseek/deepseek-r1", "openai/gpt-4o-mini"]
+        case "mistral": return ["mistral-large-latest", "codestral-latest", "mistral-small-latest"]
+        case "qwen": return ["qwen-max", "qwen-plus", "qwen-turbo", "qwen2.5-coder-32b-instruct", "qwq-32b"]
         default: return []
         }
     }
