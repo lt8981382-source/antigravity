@@ -23,7 +23,7 @@ concurrency:
 jobs:
   core-tests:
     name: Swift Package tests
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -35,16 +35,16 @@ jobs:
 
   build-ipa:
     name: Build unsigned IPA
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 45
     needs: core-tests
     steps:
       - uses: actions/checkout@v4
 
-      - name: Select Xcode 15.4
+      - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: "15.4"
+          xcode-version: "latest-stable"
 
       - name: Install XcodeGen
         run: brew install xcodegen
