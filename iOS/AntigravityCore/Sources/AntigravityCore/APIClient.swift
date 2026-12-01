@@ -42,7 +42,7 @@ public final class APIClient: @unchecked Sendable {
 
     public var hostLabel: String {
         let url = baseURL
-        return url.host.map { url.port.map { port in "\($0):\(port)" } ?? $0 } ?? url.absoluteString
+        return url.host.map { host in url.port.map { port in "\(host):\(port)" } ?? host } ?? url.absoluteString
     }
 
     public func setBaseURL(_ url: URL) {
