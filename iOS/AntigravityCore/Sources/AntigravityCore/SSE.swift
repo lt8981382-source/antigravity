@@ -20,9 +20,9 @@ public struct SSEParser: Sendable {
     public init() {}
 
     public mutating func feed(_ chunk: String) -> [SSEEvent] {
-        buffer += chunk
+        buffer += chunk.replacingOccurrences(of: "\r\n", with: "\n")
         var events: [SSEEvent] = []
-        while let separator = Self.firstSeparator(in: buffer) {
+        while let separator = buffer.range(of: "\n\n") {
             let block = String(buffer[buffer.startIndex..<separator.lowerBound])
             buffer = String(buffer[separator.upperBound...])
             if let event = Self.parse(block: block) {
